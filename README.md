@@ -32,4 +32,17 @@ TEAM_ID=id_do_time
 
 ## Como os anexos funcionam
 
-O script pede ao Linear um endereço de envio, manda o arquivo para ele e depois liga o arquivo ao chamado.
+O script cria o chamado, pede ao Linear um endereço de envio, manda o arquivo para ele e depois liga o arquivo ao chamado.
+
+```mermaid
+sequenceDiagram
+    participant S as Script
+    participant L as API do Linear
+    participant A as Armazenamento
+    S->>L: Cria o chamado
+    L-->>S: ID do chamado
+    S->>L: Pede o endereço de envio
+    L-->>S: Endereço temporário
+    S->>A: Envia o arquivo
+    S->>L: Liga o arquivo ao chamado
+```
